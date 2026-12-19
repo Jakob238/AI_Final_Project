@@ -45,6 +45,9 @@ def magnitude_merge(matrices: list[np.ndarray], density: float = 0.5) -> np.ndar
 
 # CircuMerge
 # Corrected, stable reproduction of CircuMerge
+# Dense CPU reference implementation of the original CircuMerge (parallel).
+# Uses a regularized, diagonally dominant circulant initialization.
+# We acknowledge that this limits the analysis of the performance.
 def make_circulant(r: int, seed: int | None = None):
     # Well-conditioned circulant matrix and its inverse.
     rng = np.random.default_rng(seed)
